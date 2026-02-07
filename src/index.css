@@ -1,0 +1,51 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --space-black: #0a0e17;
+  --space-blue: #0d1b2a;
+  --neon-blue: #00d9ff;
+  --neon-purple: #9d4edd;
+  --star-color: #ffffff;
+  --text-color: #e0e0e0;
+  --card-bg: rgba(16, 25, 40, 0.7);
+}
+
+body {
+  font-family: 'Exo 2', sans-serif;
+  background-color: var(--space-black);
+  color: var(--text-color);
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+}
+
+::selection {
+  background-color: var(--neon-blue);
+  color: var(--space-black);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--space-blue);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--neon-purple);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--neon-blue);
+}
