@@ -35,7 +35,7 @@ const About = () => {
               <div className="education-item">
                 <div className="education-icon">🎓</div>
                 <div>
-                  <h5>B.S. Computer Engineering</h5>
+                  <h5>B.E. Computer Engineering</h5>
                   <p>Swaminarayan University • Expected 2029</p>
                   <p className="education-desc">Artifical Intelligence Enthusiast</p>
                 </div>

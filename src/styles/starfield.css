@@ -1,0 +1,48 @@
+.starfield-wrapper {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.starfield-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    z-index: 2;
+}
+
+.nebula-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    background:
+        radial-gradient(ellipse at 20% 30%, rgba(0, 242, 254, 0.15) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 70%, rgba(79, 172, 254, 0.12) 0%, transparent 60%),
+        radial-gradient(ellipse at 50% 50%, rgba(157, 78, 221, 0.08) 0%, transparent 70%);
+    filter: blur(60px);
+    animation: nebulaDrift 25s infinite alternate ease-in-out;
+}
+
+@keyframes nebulaDrift {
+    0% {
+        transform: scale(1) translate(0%, 0%) rotate(0deg);
+    }
+
+    50% {
+        transform: scale(1.15) translate(-3%, 2%) rotate(2deg);
+    }
+
+    100% {
+        transform: scale(1.05) translate(2%, -3%) rotate(-1deg);
+    }
+}

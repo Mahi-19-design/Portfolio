@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import Navbar from './components/Navbar'
+import Starfield from './components/Starfield'
 import Hero from './components/Hero'
 import About from './components/About'
 import Skills from './components/Skills'
@@ -34,6 +35,7 @@ function App() {
 
   return (
     <div className="app">
+      <Starfield />
       <Navbar activeSection={activeSection} />
       <main>
         <Hero />

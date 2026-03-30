@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap');
+
 * {
   margin: 0;
   padding: 0;
@@ -5,47 +7,49 @@
 }
 
 :root {
-  --space-black: #0a0e17;
-  --space-blue: #0d1b2a;
-  --neon-blue: #00d9ff;
-  --neon-purple: #9d4edd;
+  --space-black: #050505;
+  --space-blue: #090a0f;
+  --neon-blue: #00f2fe;
+  --neon-purple: #4facfe;
   --star-color: #ffffff;
-  --text-color: #e0e0e0;
-  --card-bg: rgba(16, 25, 40, 0.7);
+  --text-color: #e2e8f0;
+  --card-bg: rgba(10, 10, 15, 0.6);
 }
 
 body {
-  font-family: 'Exo 2', sans-serif;
+  font-family: 'Inter', sans-serif;
   background-color: var(--space-black);
   color: var(--text-color);
   overflow-x: hidden;
   min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
 }
 
-h1, h2, h3, h4 {
-  font-family: 'Orbitron', sans-serif;
+h1, h2, h3, h4, .navbar-logo, .section-title {
+  font-family: 'Outfit', sans-serif;
   font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
 ::selection {
-  background-color: var(--neon-blue);
-  color: var(--space-black);
+  background-color: var(--neon-purple);
+  color: #fff;
 }
 
 /* Custom scrollbar */
 ::-webkit-scrollbar {
-  width: 10px;
+  width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--space-blue);
+  background: var(--space-black);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--neon-purple);
-  border-radius: 5px;
+  background: linear-gradient(to bottom, var(--neon-blue), var(--neon-purple));
+  border-radius: 10px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--neon-blue);
+  background: linear-gradient(to bottom, #fff, var(--neon-blue));
 }

@@ -132,18 +132,18 @@ const getSkillLevel = (skillName) => {
     // Programming Languages
     'C': 4,
     'C++': 4,
-    'JavaScript': 5,
+    'JavaScript': 4,
     
     // Web Technologies
     'HTML': 5,
     'CSS': 5,
-    'React': 4,
-    'Node.js': 3,
+    'React': 3,
+    'Node.js': 2,
     
     // Design & Tools
     'Figma': 4,
     'UI Design': 4,
-    'UX Design': 3,
+    'UX Design': 4,
     'GitHub': 5,
     'Postman': 4,
   }
