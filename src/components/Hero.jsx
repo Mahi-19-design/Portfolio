@@ -21,7 +21,7 @@ const Hero = () => {
               View Projects
             </a>
             <a href="#contact" className="btn btn-outline">
-              Get In Touch
+              Get In Touch With Me
             </a>
           </div>
         </div>
