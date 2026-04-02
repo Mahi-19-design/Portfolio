@@ -45,9 +45,11 @@ const Starfield = () => {
         }
 
         const animate = () => {
-            // Very slight opacity clear to give a subtle trail effect to the faster moving stars
-            ctx.fillStyle = 'rgba(3, 3, 5, 0.3)';
+            // Make the canvas transparent but keep trails using destination-out
+            ctx.globalCompositeOperation = 'destination-out';
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.3)';
             ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.globalCompositeOperation = 'lighter'; // source-over but makes stars glow
 
             const cx = canvas.width / 2;
             const cy = canvas.height / 2;
@@ -100,6 +102,13 @@ const Starfield = () => {
     return (
         <div className="starfield-wrapper">
             <div className="nebula-bg"></div>
+            
+            {/* Ambient shooting stars layer */}
+            <div className="shooting-star" style={{ top: '10%', left: '80%', animationDelay: '0s' }}></div>
+            <div className="shooting-star" style={{ top: '30%', left: '90%', animationDelay: '2s' }}></div>
+            <div className="shooting-star" style={{ top: '15%', left: '40%', animationDelay: '4s' }}></div>
+            <div className="shooting-star" style={{ top: '-10%', left: '60%', animationDelay: '6s' }}></div>
+            
             <canvas ref={canvasRef} className="starfield-canvas" />
         </div>
     );

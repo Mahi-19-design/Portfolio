@@ -1,5 +1,4 @@
 .skills {
-  background: var(--bg-primary);
   position: relative;
 }
 
@@ -109,6 +108,15 @@
   min-height: 80px;
   position: relative;
   overflow: hidden;
+  animation: floatSkillItem 4s ease-in-out infinite;
+}
+
+.skill-item:nth-child(odd) { animation-duration: 3.8s; }
+.skill-item:nth-child(even) { animation-duration: 4.5s; }
+
+@keyframes floatSkillItem {
+  0%, 100% { top: 0px; }
+  50% { top: -5px; }
 }
 
 .skill-item::before {
@@ -176,123 +184,7 @@
   margin-bottom: 2px;
 }
 
-.skill-dots {
-  display: flex;
-  gap: 6px;
-}
 
-.skill-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.1);
-  transition: all 0.3s ease;
-}
-
-.skill-dot.active {
-  background: var(--accent-primary);
-  box-shadow: 0 0 10px var(--accent-glow);
-}
-
-/* Animate dots sequentially */
-.skill-dot.active:nth-child(1) {
-  animation-delay: 0.1s;
-}
-
-.skill-dot.active:nth-child(2) {
-  animation-delay: 0.2s;
-}
-
-.skill-dot.active:nth-child(3) {
-  animation-delay: 0.3s;
-}
-
-.skill-dot.active:nth-child(4) {
-  animation-delay: 0.4s;
-}
-
-.skill-dot.active:nth-child(5) {
-  animation-delay: 0.5s;
-}
-
-@keyframes dotPulse {
-
-  0%,
-  100% {
-    opacity: 0.6;
-    transform: scale(1);
-  }
-
-  50% {
-    opacity: 1;
-    transform: scale(1.3);
-    box-shadow: 0 0 15px var(--accent-primary);
-  }
-}
-
-.skill-dot.active {
-  animation: dotPulse 2.5s ease-in-out infinite;
-}
-
-/* Skills Legend */
-.skills-legend {
-  margin-top: 4rem;
-  padding: 2rem;
-  background: rgba(15, 15, 25, 0.4);
-  backdrop-filter: blur(16px);
-  border-radius: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 2rem;
-  text-align: center;
-  animation: fadeInUp 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  position: relative;
-  z-index: 1;
-}
-
-@media (max-width: 768px) {
-  .skills-legend {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1.5rem;
-    padding: 1.5rem;
-  }
-}
-
-@media (max-width: 480px) {
-  .skills-legend {
-    grid-template-columns: 1fr;
-  }
-}
-
-.legend-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  padding: 15px;
-  border-radius: 12px;
-  background: rgba(20, 20, 35, 0.5);
-  border: 1px solid rgba(255, 255, 255, 0.03);
-  transition: all 0.3s ease;
-}
-
-.legend-item:hover {
-  transform: translateY(-3px);
-  background: rgba(30, 30, 50, 0.8);
-  border-color: rgba(0, 242, 254, 0.2);
-}
-
-.legend-dots {
-  display: flex;
-  gap: 5px;
-}
-
-.legend-item span {
-  font-size: 0.95rem;
-  font-weight: 500;
-  color: #fff;
-}
 
 /* Special alignment for categories */
 .skill-category:nth-child(1) .skills-grid {

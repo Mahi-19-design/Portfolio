@@ -5,6 +5,20 @@
   box-sizing: border-box;
 }
 
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #02040a;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 242, 254, 0.3);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 242, 254, 0.8);
+}
+
 :root {
   --bg-primary: #030305;
   --bg-secondary: #080a10;
@@ -24,8 +38,8 @@ html {
 }
 
 body {
-  font-family: 'Inter', sans-serif;
-  background-color: var(--bg-primary);
+  font-family: 'Outfit', 'Inter', sans-serif;
+  background-color: #02040a;
   color: var(--text-primary);
   line-height: 1.6;
   overflow-x: hidden;
@@ -123,21 +137,21 @@ section {
 }
 
 .card {
-  background: var(--bg-card);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-radius: 16px;
+  background: rgba(10, 10, 20, 0.25);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 20px;
   padding: 2.5rem;
-  transition: all 0.4s ease;
-  border: 1px solid var(--border-color);
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  border: 1px solid rgba(0, 242, 254, 0.1);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
 }
 
 .card:hover {
-  transform: translateY(-8px);
-  border-color: rgba(0, 242, 254, 0.3);
-  box-shadow: 0 15px 40px rgba(0, 242, 254, 0.15);
-  background: rgba(20, 20, 35, 0.5);
+  transform: translateY(-8px) scale(1.02);
+  border-color: rgba(0, 242, 254, 0.4);
+  box-shadow: 0 15px 40px rgba(0, 242, 254, 0.2), inset 0 0 20px rgba(0, 242, 254, 0.05);
+  background: rgba(15, 15, 30, 0.4);
 }
 
 /* Responsive Design */
@@ -159,4 +173,36 @@ section {
   .section-title {
     font-size: 2rem;
   }
+}
+
+/* Custom Cursor */
+.custom-cursor {
+  position: fixed;
+  top: 0; left: 0;
+  width: 30px; height: 30px;
+  border: 1px solid var(--accent-primary);
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  z-index: 9999;
+  transition: width 0.2s, height 0.2s, background-color 0.2s, border-color 0.2s;
+  box-shadow: 0 0 15px rgba(0, 242, 254, 0.4);
+}
+
+.custom-cursor-dot {
+  position: fixed;
+  top: 0; left: 0;
+  width: 6px; height: 6px;
+  background: var(--accent-primary);
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  z-index: 10000;
+  box-shadow: 0 0 10px rgba(0, 242, 254, 0.8), inset 0 0 10px #fff;
+}
+
+.custom-cursor.clicking {
+  width: 20px;
+  height: 20px;
+  background-color: rgba(0, 242, 254, 0.2);
 }

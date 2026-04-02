@@ -3,6 +3,7 @@ import '../styles/skills.css'
 const Skills = () => {
   const skills = [
     // Programming Languages
+    { name: 'Python', logo: '🐍', category: 'language' },
     { name: 'C', logo: '🔧', category: 'language' },
     { name: 'C++', logo: '⚙️', category: 'language' },
     { name: 'JavaScript', logo: '📜', category: 'language' },
@@ -52,14 +53,6 @@ const Skills = () => {
                       </div>
                       <div className="skill-info">
                         <span className="skill-name">{skill.name}</span>
-                        <div className="skill-dots">
-                          {[...Array(5)].map((_, i) => (
-                            <div 
-                              key={i} 
-                              className={`skill-dot ${i < getSkillLevel(skill.name) ? 'active' : ''}`}
-                            ></div>
-                          ))}
-                        </div>
                       </div>
                     </div>
                   </div>
@@ -69,48 +62,7 @@ const Skills = () => {
           ))}
         </div>
 
-        <div className="skills-legend">
-          <div className="legend-item">
-            <div className="legend-dots">
-              <div className="skill-dot active"></div>
-              <div className="skill-dot active"></div>
-              <div className="skill-dot active"></div>
-              <div className="skill-dot active"></div>
-              <div className="skill-dot active"></div>
-            </div>
-            <span>Expert</span>
-          </div>
-          <div className="legend-item">
-            <div className="legend-dots">
-              <div className="skill-dot active"></div>
-              <div className="skill-dot active"></div>
-              <div className="skill-dot active"></div>
-              <div className="skill-dot active"></div>
-              <div className="skill-dot"></div>
-            </div>
-            <span>Advanced</span>
-          </div>
-          <div className="legend-item">
-            <div className="legend-dots">
-              <div className="skill-dot active"></div>
-              <div className="skill-dot active"></div>
-              <div className="skill-dot active"></div>
-              <div className="skill-dot"></div>
-              <div className="skill-dot"></div>
-            </div>
-            <span>Intermediate</span>
-          </div>
-          <div className="legend-item">
-            <div className="legend-dots">
-              <div className="skill-dot active"></div>
-              <div className="skill-dot active"></div>
-              <div className="skill-dot"></div>
-              <div className="skill-dot"></div>
-              <div className="skill-dot"></div>
-            </div>
-            <span>Basic</span>
-          </div>
-        </div>
+
       </div>
     </section>
   )
@@ -126,29 +78,6 @@ const getCategoryIcon = (category) => {
   }
 }
 
-// Helper function to determine skill level (1-5 dots)
-const getSkillLevel = (skillName) => {
-  const skillLevels = {
-    // Programming Languages
-    'C': 4,
-    'C++': 4,
-    'JavaScript': 4,
-    
-    // Web Technologies
-    'HTML': 5,
-    'CSS': 5,
-    'React': 3,
-    'Node.js': 2,
-    
-    // Design & Tools
-    'Figma': 4,
-    'UI Design': 4,
-    'UX Design': 4,
-    'GitHub': 5,
-    'Postman': 4,
-  }
-  
-  return skillLevels[skillName] || 3
-}
+
 
 export default Skills
